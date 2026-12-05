@@ -1,7 +1,7 @@
 using Dalamud.IoC;
 using Dalamud.Plugin;
 using Dalamud.Plugin.Services;
-using Dalamud.RichPresence.Config;
+using Dalamud.CharacterSyncX.Config;
 
 namespace Dalamud.CharacterSyncX;
 
@@ -24,4 +24,13 @@ internal class Service
 
     [PluginService]
     internal static IGameInteropProvider Interop { get; private set; } = null!;
+
+    [PluginService]
+    internal static IClientState ClientState { get; private set; } = null!;
+
+    [PluginService]
+    internal static IPluginLog Log { get; private set; } = null!;
+
+    [PluginService]
+    internal static IChatGui ChatGui { get; private set; } = null!;
 }

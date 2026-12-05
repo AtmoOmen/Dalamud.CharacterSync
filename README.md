@@ -1,12 +1,35 @@
-# Dalamud.CharacterSyncX
+# Character Sync X
 
+将主角色的本地配置自动同步到其他角色。
 
+## 使用
+
+1. 使用 `/pcharsync` 打开设置，登录主角色并选择“将当前角色设为主角色”。
+2. 选择需要同步的配置文件。设置自动保存。
+3. 正常退出角色，使客户端完成配置保存，然后登录其他角色。
+
+也可使用 `/pcharsync on` 或 `/pcharsync off` 控制同步开关。
+
+支持界面布局、热键栏、宏、按键、聊天过滤、角色与操作设置、九宫幻卡及萌宠之王设置，以及完整的 `UISAVE.DAT`。
+
+## 生效时机
+
+- 同步发生在客户端读取角色配置时，不会强制重载当前内存。
+- 更改主角色或同步范围后，退出角色并重新登录即可。
+- 在角色已经登录时加载或重载插件，本次会话不会同步。
+- 所选文件直接读取主角色版本，首次登录也可生效。
+- 停用只会停止后续同步，不会撤销已经加载或由客户端保存的设置。
+- 文件打开失败时，具体原因显示在设置界面并写入日志。
+
+## 构建
+
+构建整个解决方案：
+
+```bash
+dotnet build Dalamud.CharacterSyncX.slnx -c Release -p:Platform=x64
+```
 
 ## 仓库链接
 
-请访问下面的链接, 在页面内获取合适的仓库链接
-
-```
-https://github.com/AtmoOmen/DalamudPlugins
-```
+[DalamudPlugins](https://github.com/AtmoOmen/DalamudPlugins)
 
